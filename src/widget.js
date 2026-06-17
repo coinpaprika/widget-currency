@@ -1,3 +1,18 @@
+import Highcharts from "highcharts/highstock";
+import ExportingModule from "highcharts/modules/exporting";
+import NoDataModule from "highcharts/modules/no-data-to-display";
+import PatternFillModule from "highcharts/modules/pattern-fill";
+
+ExportingModule(Highcharts);
+NoDataModule(Highcharts);
+PatternFillModule(Highcharts);
+
+// Respect a host page that already loaded Highcharts (e.g. WordPress themes)
+// to avoid double-init / version skew.
+if (typeof window !== "undefined" && !window.Highcharts) {
+  window.Highcharts = Highcharts;
+}
+
 class widgetsController {
   constructor() {
     this.widgets = new widgetsClass();
@@ -60,20 +75,7 @@ class widgetsController {
           newSettings.mainElement = element;
           this.widgets.states.push(newSettings);
           let promise = Promise.resolve();
-          promise = promise.then(() => {
-            let chartScripts = [
-              "//code.highcharts.com/stock/highstock.js",
-              "//code.highcharts.com/modules/exporting.js",
-              "//code.highcharts.com/modules/no-data-to-display.js",
-              "//code.highcharts.com/modules/pattern-fill.js",
-            ];
-            return newSettings.modules.indexOf("chart") > -1 &&
-              !window.Highcharts
-              ? cpBootstrap.loop(chartScripts, (link) => {
-                  return fetchService.fetchScript(link);
-                })
-              : null;
-          });
+          promise = promise.then(() => null);
           promise = promise.then(() => {
             return this.widgets.init(index);
           });
