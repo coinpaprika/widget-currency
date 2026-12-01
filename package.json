@@ -44,7 +44,7 @@
   },
   "homepage": "https://coinpaprika.com",
   "dependencies": {
-    "highcharts": "8.1.1"
+    "highcharts": "9.0.0"
   },
   "devDependencies": {
     "copyfiles": "^2.4.1",
