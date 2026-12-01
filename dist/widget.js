@@ -10597,6 +10597,13 @@ var patternFill = { exports: {} };
 })(patternFill);
 var patternFillExports = patternFill.exports;
 const PatternFillModule = /* @__PURE__ */ getDefaultExportFromCjs(patternFillExports);
+const CHART_DATA_ORIGIN = "https://coinpaprika.com/api/graphs";
+function chartDataUrl(uri) {
+  const q = uri.indexOf("?");
+  const path = (q === -1 ? uri : uri.slice(0, q)).replace(/\/+$/, "");
+  const query = q === -1 ? "" : uri.slice(q);
+  return `${CHART_DATA_ORIGIN}${path}${query}`;
+}
 ExportingModule(Highcharts$1);
 NoDataModule(Highcharts$1);
 PatternFillModule(Highcharts$1);
@@ -12453,7 +12460,7 @@ class fetchClass {
     });
   }
   fetchChartData(uri, fromState = false) {
-    const url = `https://graphsv2.coinpaprika.com${uri}`;
+    const url = chartDataUrl(uri);
     return this.fetchData(url, fromState);
   }
   fetchData(url, fromState = false) {
