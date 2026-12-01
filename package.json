@@ -1,6 +1,6 @@
 {
   "name": "@coinpaprika/widget-currency",
-  "version": "2.0.13",
+  "version": "2.0.14",
   "description": "A widget showing cryptocurrency stats that you can easily embed in your website.",
   "type": "module",
   "main": "dist/widget.js",
@@ -24,7 +24,8 @@
     "copy": "npm run copy-lang && npm run copy-img && npm run copy-data",
     "copy-lang": "copyfiles './src/lang/*' -f ./dist/lang/",
     "copy-img": "copyfiles './src/img/*' -f ./dist/img/",
-    "copy-data": "copyfiles './src/data/*' -f ./dist/data/"
+    "copy-data": "copyfiles './src/data/*' -f ./dist/data/",
+    "test": "node --test test/"
   },
   "keywords": [
     "coinpaprika",

@@ -2,6 +2,7 @@ import Highcharts from "highcharts/highstock";
 import ExportingModule from "highcharts/modules/exporting";
 import NoDataModule from "highcharts/modules/no-data-to-display";
 import PatternFillModule from "highcharts/modules/pattern-fill";
+import { chartDataUrl } from "./chart-url.js";
 
 ExportingModule(Highcharts);
 NoDataModule(Highcharts);
@@ -2194,7 +2195,7 @@ class fetchClass {
   }
 
   fetchChartData(uri, fromState = false) {
-    const url = `https://graphsv2.coinpaprika.com${uri}`;
+    const url = chartDataUrl(uri);
     return this.fetchData(url, fromState);
   }
 
